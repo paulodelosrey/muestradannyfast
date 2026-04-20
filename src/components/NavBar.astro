@@ -55,93 +55,104 @@ const navLinks = [
       </button>
     </div>
   </div>
+</nav>
 
-  <div
-    id="mobile-menu"
-    class="md:hidden fixed inset-0 top-0 bg-secondary-dark/95 backdrop-blur-md z-40 flex flex-col opacity-0 pointer-events-none transition-opacity duration-300"
-    aria-hidden="true"
-    role="dialog"
-    aria-label="Menú de navegación móvil"
-  >
-    <div class="flex justify-between items-center px-6 py-4">
-      <a href="/" class="flex items-center gap-3">
-        <img
-          src="/logo.jpg"
-          alt="Logo de Danny Fast Food"
-          class="h-10 w-10 rounded-full border-2 border-primary-container object-cover"
-        />
-        <span class="font-headline font-black uppercase tracking-tighter text-lg text-primary-container">
-          Danny Fast Food
-        </span>
-      </a>
-      <button
-        id="mobile-menu-close"
-        class="flex items-center justify-center w-11 h-11 rounded-[1rem] border-2 border-primary-container/40 bg-secondary-dark text-primary-container active:translate-y-1 transition-all"
-        aria-label="Cerrar menú de navegación"
-      >
-        <span class="material-symbols-outlined">close</span>
-      </button>
-    </div>
-    <div class="flex-1 flex flex-col justify-center px-6 gap-4">
-      {navLinks.map((link) => (
-        <a
-          class="flex items-center gap-4 bg-surface/10 hover:bg-surface/20 border-2 border-primary-container/30 rounded-[1.5rem] px-6 py-5 transition-all active:translate-y-1 active:bg-surface/30"
-          href={link.href}
-        >
-          <span class="material-symbols-outlined text-primary-container text-3xl" style="font-variation-settings: 'FILL' 1;">{link.icon}</span>
-          <span class="font-headline font-black text-2xl sm:text-3xl uppercase tracking-tight text-surface">
-            {link.label}
+<div
+  id="mobile-menu"
+  class="md:hidden fixed inset-0 z-[60] hidden"
+  aria-hidden="true"
+  role="dialog"
+  aria-label="Menú de navegación móvil"
+>
+  <div id="mobile-menu-backdrop" class="absolute inset-0 bg-[#4A3D38]/60 backdrop-blur-[12px]"></div>
+  <div class="absolute inset-0 flex items-center justify-center p-6">
+    <div id="mobile-menu-card" class="w-full max-w-md rounded-[2rem] border-2 bg-[#FEF8F1] border-[#4A3D38] shadow-[10px_10px_0px_0px_#4A3D38] max-h-[90dvh] overflow-y-auto" style="transform: scale(0.95); opacity: 0; transition: transform 0.25s ease, opacity 0.25s ease;">
+      <div class="flex justify-between items-center px-6 py-5 border-b-2 border-[#4A3D38]">
+        <a href="/" class="flex items-center gap-3">
+          <img
+            src="/logo.jpg"
+            alt="Logo de Danny Fast Food"
+            class="h-10 w-10 rounded-full border-2 border-[#4A3D38] object-cover"
+          />
+          <span class="font-headline font-black uppercase tracking-tighter text-lg text-[#4A3D38]">
+            Danny Fast Food
           </span>
         </a>
-      ))}
-    </div>
-    <div class="px-6 pb-8">
-      <a
-        href="/menu"
-        class="flex items-center justify-center gap-3 bg-primary-container text-on-primary-container font-headline font-bold uppercase tracking-tight w-full px-8 py-5 rounded-[1rem] border-2 border-primary-container/50 shadow-[6px_6px_0px_0px_rgba(245,230,16,0.3)] hover:shadow-none hover:translate-y-1 transition-all text-lg"
-      >
-        ¡Ordena ya!
-        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">restaurant</span>
-      </a>
+        <button
+          id="mobile-menu-close"
+          class="flex items-center justify-center w-11 h-11 rounded-[1rem] border-2 bg-white text-[#4A3D38] border-[#4A3D38] shadow-[4px_4px_0px_0px_#6A5B56] active:translate-y-1 transition-all"
+          aria-label="Cerrar menú de navegación"
+        >
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col px-6 py-6 gap-4">
+        {navLinks.map((link) => (
+          <a
+            class="flex items-center gap-4 border-2 rounded-[1.5rem] px-5 py-4 bg-[#E7E2DA] border-[#4A3D38] text-[#4A3D38] shadow-[4px_4px_0px_0px_#4A3D38] transition-all active:translate-y-1"
+            href={link.href}
+          >
+            <span class="material-symbols-outlined text-3xl text-[#676000]" style="font-variation-settings: 'FILL' 1;">{link.icon}</span>
+            <span class="font-headline font-black text-2xl uppercase tracking-tight text-[#4A3D38]">
+              {link.label}
+            </span>
+          </a>
+        ))}
+      </div>
+      <div class="px-6 pb-6 pt-2">
+        <a
+          href="/menu"
+          class="flex items-center justify-center gap-3 font-headline font-bold uppercase tracking-tight w-full px-8 py-4 rounded-[1rem] bg-[#BA1A1A] text-white border-2 border-[#4A3D38] shadow-[6px_6px_0px_0px_#4A3D38] text-lg"
+        >
+          ¡Ordena ya!
+          <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+        </a>
+      </div>
     </div>
   </div>
-</nav>
+</div>
 
 <script>
   const toggle = document.getElementById("mobile-menu-toggle");
   const menu = document.getElementById("mobile-menu");
+  const backdrop = document.getElementById("mobile-menu-backdrop");
+  const card = document.getElementById("mobile-menu-card");
   const close = document.getElementById("mobile-menu-close");
-  const menuIcon = document.getElementById("menu-icon");
 
   function openMenu() {
-    menu!.classList.remove("opacity-0", "pointer-events-none");
-    menu!.classList.add("opacity-100", "pointer-events-auto");
+    menu!.classList.remove("hidden");
+    menu!.classList.add("flex");
     menu!.setAttribute("aria-hidden", "false");
     toggle!.setAttribute("aria-expanded", "true");
     document.body.style.overflow = "hidden";
+    requestAnimationFrame(() => {
+      (card as HTMLElement).style.transform = "scale(1)";
+      (card as HTMLElement).style.opacity = "1";
+    });
   }
 
   function closeMenu() {
-    menu!.classList.remove("opacity-100", "pointer-events-auto");
-    menu!.classList.add("opacity-0", "pointer-events-none");
+    (card as HTMLElement).style.transform = "scale(0.95)";
+    (card as HTMLElement).style.opacity = "0";
     menu!.setAttribute("aria-hidden", "true");
     toggle!.setAttribute("aria-expanded", "false");
     document.body.style.overflow = "";
+    setTimeout(() => {
+      menu!.classList.add("hidden");
+      menu!.classList.remove("flex");
+    }, 250);
   }
 
   toggle!.addEventListener("click", openMenu);
   close!.addEventListener("click", closeMenu);
-
-  menu!.addEventListener("click", (e) => {
-    if (e.target === menu) closeMenu();
-  });
+  backdrop!.addEventListener("click", closeMenu);
 
   menu!.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", closeMenu);
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !menu!.classList.contains("opacity-0")) {
+    if (e.key === "Escape" && !menu!.classList.contains("hidden")) {
       closeMenu();
     }
   });
