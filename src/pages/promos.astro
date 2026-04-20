@@ -90,13 +90,15 @@ const promos: Promo[] = [
                     <span class="font-headline font-black text-2xl sm:text-3xl text-error">{promo.price}</span>
                     <span class="font-body text-sm text-on-surface/50 line-through">{promo.originalPrice}</span>
                   </div>
-                  <a
-                    href="/locations"
-                    class="flex items-center gap-2 bg-primary-container border-2 border-secondary-dark font-headline font-bold uppercase py-3 px-6 rounded-[1rem] hover:bg-primary hover:text-white transition-colors shadow-[4px_4px_0px_0px_#4A3D38] active:translate-y-1 active:shadow-none text-sm"
+                  <button
+                    data-add-cart
+                    data-item-title={promo.title}
+                    data-item-price={promo.price}
+                    class="flex items-center gap-2 bg-surface-container-lowest border-2 border-secondary-dark font-headline font-bold uppercase py-3 px-6 rounded-[1rem] hover:bg-primary-container transition-colors shadow-[4px_4px_0px_0px_#4A3D38] active:translate-y-1 active:shadow-none text-sm"
                   >
-                    <span class="material-symbols-outlined">shopping_cart</span>
-                    Pídela
-                  </a>
+                    <span class="material-symbols-outlined">add_shopping_cart</span>
+                    <span class="btn-text">Agregar</span>
+                  </button>
                 </div>
               </div>
             </article>

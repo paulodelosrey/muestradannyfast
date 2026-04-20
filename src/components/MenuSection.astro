@@ -65,9 +65,11 @@ const menuItems: MenuItem[] = [
             />
           </div>
           <div class="p-6 flex flex-col flex-grow">
-            <div class="flex justify-between items-start mb-4 gap-2">
-              <h3 class="font-headline font-bold text-xl sm:text-2xl leading-none text-secondary-dark min-w-0">{item.title}</h3>
-              <span class="bg-tertiary-container text-on-tertiary-container font-bold px-3 py-1 rounded-full border-2 border-secondary-dark whitespace-nowrap">{item.price}</span>
+            <div class="flex flex-col gap-2 mb-4">
+              <div class="flex justify-between items-start gap-2">
+                <h3 class="font-headline font-bold text-base sm:text-xl leading-tight text-secondary-dark min-w-0">{item.title}</h3>
+              </div>
+              <span class="self-start bg-tertiary-container text-on-tertiary-container font-bold text-xs sm:text-sm px-2 sm:px-3 py-0.5 sm:py-1 rounded-full border-2 border-secondary-dark whitespace-nowrap">{item.price}</span>
             </div>
             <p class="font-body text-sm text-on-surface-variant mb-8 flex-grow">{item.description}</p>
             <button
