@@ -1,0 +1,48 @@
+---
+import { Image } from "astro:assets";
+import salchipapa from "../assets/images/salchipapa.png";
+---
+
+<section class="max-w-7xl mx-auto px-6 mb-24 grid md:grid-cols-2 gap-12 items-center">
+  <div class="flex flex-col gap-6 items-start z-10">
+    <h1 class="font-headline font-black text-4xl sm:text-5xl md:text-7xl leading-[0.9] tracking-tighter text-secondary-dark">
+      ¡El Verdadero <br />
+      <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-container drop-shadow-[4px_4px_0px_#4A3D38]">
+        Sabor
+      </span>{" "}
+      <br />
+      Fast Food!
+    </h1>
+    <p class="font-body text-xl text-on-surface/80 max-w-md">
+      Auténtico sabor barranquillero. Porciones monstruosas, ingredientes frescos y la mejor energía de la ciudad.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 mt-4">
+      <a
+        href="/menu"
+        class="bg-error text-white font-headline font-bold uppercase tracking-tight px-10 py-5 rounded-[1rem] border-2 border-secondary-dark shadow-[8px_8px_0px_0px_#4A3D38] hover:shadow-[4px_4px_0px_0px_#4A3D38] hover:translate-y-1 transition-all text-xl flex items-center gap-3"
+      >
+        ¡Ordena ya!
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+      </a>
+      <a
+        href="/promos"
+        class="bg-primary-container text-on-primary-container font-headline font-bold uppercase tracking-tight px-10 py-5 rounded-[1rem] border-2 border-secondary-dark shadow-[8px_8px_0px_0px_#4A3D38] hover:shadow-[4px_4px_0px_0px_#4A3D38] hover:translate-y-1 transition-all text-xl flex items-center gap-3"
+      >
+        Ver Promos
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">local_offer</span>
+      </a>
+    </div>
+  </div>
+  <div class="relative group">
+    <div class="absolute inset-0 bg-primary-container rounded-[3rem] transform rotate-3 scale-105 border-4 border-secondary-dark shadow-[12px_12px_0px_0px_#4A3D38]"></div>
+    <Image
+      src={salchipapa}
+      alt="Salchipapa Monster de Danny Fast Food, plato gigante de papas fritas cargadas con salchichas, pollo, queso y salsas"
+      loading="eager"
+      fetchpriority="high"
+      widths={[400, 640, 960]}
+      sizes="(max-width: 768px) 100vw, 50vw"
+      class="relative z-10 rounded-[3rem] border-4 border-secondary-dark object-cover w-full h-64 sm:h-80 md:h-[400px] lg:h-[500px]"
+    />
+  </div>
+</section>

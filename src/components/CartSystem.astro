@@ -1,0 +1,286 @@
+---
+const WHATSAPP_NUMBER = "573242810541";
+
+const sedes = [
+  { name: "Sede Principal - Las Palmas", address: "Carrera 6B # 36B - 31, Las Palmas" },
+  { name: "Sede El Silencio", address: "Calle 30 # 15-20, El Silencio" },
+  { name: "Sede Los Olivos", address: "Carrera 21 # 45-10, Los Olivos" },
+  { name: "Sede Metropolitana", address: "CC Viva, Local 205, Vía 40" },
+];
+---
+
+<div id="cart-overlay" class="fixed inset-0 z-[60] bg-black/50 opacity-0 pointer-events-none transition-opacity duration-300" aria-hidden="true"></div>
+
+<aside id="cart-drawer" class="fixed top-0 right-0 z-[60] h-full w-full max-w-md bg-surface border-l-2 border-secondary-dark shadow-[-8px_0_0_0_#4A3D38] transform translate-x-full transition-transform duration-300 flex flex-col" aria-label="Carrito de pedidos" role="dialog">
+  <div class="flex items-center justify-between p-6 border-b-2 border-secondary-dark">
+    <h2 class="font-headline font-black text-2xl uppercase tracking-tighter text-secondary-dark">Tu Pedido</h2>
+    <button id="cart-close" class="w-11 h-11 flex items-center justify-center rounded-[1rem] border-2 border-secondary-dark bg-surface-container-lowest shadow-[4px_4px_0px_0px_#6A5B56] active:translate-y-1 active:shadow-none transition-all" aria-label="Cerrar carrito">
+      <span class="material-symbols-outlined text-secondary-dark">close</span>
+    </button>
+  </div>
+
+  <div id="cart-items" class="flex-1 overflow-y-auto p-6">
+    <div id="cart-empty" class="flex flex-col items-center justify-center h-full text-center">
+      <span class="material-symbols-outlined text-outline-variant text-6xl mb-4">shopping_cart</span>
+      <p class="font-headline font-bold text-xl text-on-surface/50">Tu pedido está vacío</p>
+      <p class="font-body text-sm text-on-surface/40 mt-2">Agrega productos del menú para empezar</p>
+    </div>
+    <div id="cart-items-list" class="flex flex-col gap-4 hidden"></div>
+  </div>
+
+  <div id="cart-footer" class="border-t-2 border-secondary-dark p-6 hidden">
+    <div class="flex justify-between items-center mb-4">
+      <span class="font-headline font-bold text-lg text-secondary-dark uppercase">Total</span>
+      <span id="cart-total" class="font-headline font-black text-2xl text-error">$0</span>
+    </div>
+    <button id="cart-order-btn" class="w-full bg-error text-white font-headline font-bold uppercase py-4 rounded-[1rem] border-2 border-secondary-dark shadow-[4px_4px_0px_0px_#4A3D38] hover:shadow-none hover:translate-y-1 transition-all text-lg flex items-center justify-center gap-2">
+      <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_bag</span>
+      Ordenar
+    </button>
+  </div>
+</aside>
+
+<div id="location-picker-overlay" class="fixed inset-0 z-[70] bg-black/50 opacity-0 pointer-events-none transition-opacity duration-300" aria-hidden="true"></div>
+<div id="location-picker" class="fixed inset-0 z-[70] flex items-center justify-center p-6 opacity-0 pointer-events-none transition-opacity duration-300" aria-hidden="true" role="dialog" aria-label="Seleccionar sede">
+  <div class="bg-surface border-2 border-secondary-dark rounded-[2rem] p-6 sm:p-8 max-w-lg w-full shadow-[8px_8px_0px_0px_#4A3D38] max-h-[90vh] overflow-y-auto">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="font-headline font-black text-xl sm:text-2xl uppercase tracking-tighter text-secondary-dark">Elige tu Sede</h2>
+      <button id="location-picker-close" class="w-11 h-11 flex items-center justify-center rounded-[1rem] border-2 border-secondary-dark bg-surface-container-lowest shadow-[4px_4px_0px_0px_#6A5B56] active:translate-y-1 active:shadow-none transition-all" aria-label="Cerrar selector de sede">
+        <span class="material-symbols-outlined text-secondary-dark">close</span>
+      </button>
+    </div>
+    <p class="font-body text-on-surface/70 mb-6">Selecciona la sede donde quieres recoger tu pedido o pedir domicilio.</p>
+    <div class="flex flex-col gap-3">
+      {sedes.map((sede) => (
+        <button data-sede={sede.name} class="w-full text-left bg-surface-container-highest border-2 border-secondary-dark rounded-[1rem] p-4 hover:bg-primary-container transition-colors shadow-[4px_4px_0px_0px_#4A3D38] hover:shadow-none hover:translate-y-1 active:shadow-none active:translate-y-1">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary">location_on</span>
+            <div>
+              <p class="font-headline font-bold text-secondary-dark text-sm sm:text-base">{sede.name}</p>
+              <p class="font-body text-xs sm:text-sm text-on-surface/60">{sede.address}</p>
+            </div>
+          </div>
+        </button>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script define:vars={{ WHATSAPP_NUMBER }}>
+  const CART_KEY = 'danny-cart';
+
+  function getCart() {
+    try { return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); }
+    catch { return []; }
+  }
+
+  function saveCart(items) {
+    localStorage.setItem(CART_KEY, JSON.stringify(items));
+    updateBadge();
+    renderCart();
+  }
+
+  function parsePrice(str) {
+    return parseInt(str.replace(/[$.]/g, ''), 10) || 0;
+  }
+
+  function formatPrice(num) {
+    return '$' + num.toLocaleString('es-CO');
+  }
+
+  function addToCart(title, price) {
+    const cart = getCart();
+    const existing = cart.find(i => i.title === title);
+    if (existing) {
+      existing.quantity += 1;
+    } else {
+      cart.push({ title, price, quantity: 1 });
+    }
+    saveCart(cart);
+  }
+
+  function removeFromCart(index) {
+    const cart = getCart();
+    cart.splice(index, 1);
+    saveCart(cart);
+  }
+
+  function updateQuantity(index, delta) {
+    const cart = getCart();
+    if (!cart[index]) return;
+    cart[index].quantity += delta;
+    if (cart[index].quantity <= 0) {
+      cart.splice(index, 1);
+    }
+    saveCart(cart);
+  }
+
+  function updateBadge() {
+    const cart = getCart();
+    const total = cart.reduce((s, i) => s + i.quantity, 0);
+    document.querySelectorAll('[data-cart-count]').forEach(el => {
+      if (total > 0) {
+        el.textContent = total;
+        el.style.display = 'flex';
+      } else {
+        el.style.display = 'none';
+      }
+    });
+  }
+
+  function renderCart() {
+    const cart = getCart();
+    const list = document.getElementById('cart-items-list');
+    const empty = document.getElementById('cart-empty');
+    const footer = document.getElementById('cart-footer');
+    const totalEl = document.getElementById('cart-total');
+
+    if (cart.length === 0) {
+      list.classList.add('hidden');
+      empty.classList.remove('hidden');
+      footer.classList.add('hidden');
+      return;
+    }
+
+    empty.classList.add('hidden');
+    list.classList.remove('hidden');
+    footer.classList.remove('hidden');
+
+    list.innerHTML = cart.map((item, i) => `
+      <div class="bg-surface-container-highest border-2 border-secondary-dark rounded-[1rem] p-4">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div class="min-w-0 flex-1">
+            <p class="font-headline font-bold text-secondary-dark truncate text-sm sm:text-base">${item.title}</p>
+            <p class="font-body text-sm text-error font-bold">${item.price}</p>
+          </div>
+          <button data-remove="${i}" class="text-on-surface/30 hover:text-error transition-colors p-1 flex-shrink-0" aria-label="Eliminar ${item.title}">
+            <span class="material-symbols-outlined text-xl">delete</span>
+          </button>
+        </div>
+        <div class="flex items-center gap-1.5 justify-end">
+          <button data-qty-minus="${i}" class="w-8 h-8 flex items-center justify-center rounded-lg border-2 border-secondary-dark bg-surface-container-lowest text-secondary-dark font-bold text-lg leading-none active:translate-y-0.5 transition-transform">−</button>
+          <span class="font-headline font-bold text-base w-6 text-center">${item.quantity}</span>
+          <button data-qty-plus="${i}" class="w-8 h-8 flex items-center justify-center rounded-lg border-2 border-secondary-dark bg-surface-container-lowest text-secondary-dark font-bold text-lg leading-none active:translate-y-0.5 transition-transform">+</button>
+        </div>
+      </div>
+    `).join('');
+
+    const total = cart.reduce((s, i) => s + parsePrice(i.price) * i.quantity, 0);
+    totalEl.textContent = formatPrice(total);
+
+    list.querySelectorAll('[data-qty-minus]').forEach(btn => {
+      btn.addEventListener('click', () => updateQuantity(parseInt(btn.dataset.qtyMinus), -1));
+    });
+    list.querySelectorAll('[data-qty-plus]').forEach(btn => {
+      btn.addEventListener('click', () => updateQuantity(parseInt(btn.dataset.qtyPlus), 1));
+    });
+    list.querySelectorAll('[data-remove]').forEach(btn => {
+      btn.addEventListener('click', () => removeFromCart(parseInt(btn.dataset.remove)));
+    });
+  }
+
+  function openCart() {
+    renderCart();
+    document.getElementById('cart-drawer').classList.remove('translate-x-full');
+    document.getElementById('cart-drawer').classList.add('translate-x-0');
+    document.getElementById('cart-overlay').classList.remove('opacity-0', 'pointer-events-none');
+    document.getElementById('cart-overlay').classList.add('opacity-100', 'pointer-events-auto');
+    document.getElementById('cart-overlay').setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCart() {
+    document.getElementById('cart-drawer').classList.remove('translate-x-0');
+    document.getElementById('cart-drawer').classList.add('translate-x-full');
+    document.getElementById('cart-overlay').classList.remove('opacity-100', 'pointer-events-auto');
+    document.getElementById('cart-overlay').classList.add('opacity-0', 'pointer-events-none');
+    document.getElementById('cart-overlay').setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  function openLocationPicker() {
+    document.getElementById('location-picker').classList.remove('opacity-0', 'pointer-events-none');
+    document.getElementById('location-picker').classList.add('opacity-100', 'pointer-events-auto');
+    document.getElementById('location-picker').setAttribute('aria-hidden', 'false');
+    document.getElementById('location-picker-overlay').classList.remove('opacity-0', 'pointer-events-none');
+    document.getElementById('location-picker-overlay').classList.add('opacity-100', 'pointer-events-auto');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLocationPicker() {
+    document.getElementById('location-picker').classList.remove('opacity-100', 'pointer-events-auto');
+    document.getElementById('location-picker').classList.add('opacity-0', 'pointer-events-none');
+    document.getElementById('location-picker').setAttribute('aria-hidden', 'true');
+    document.getElementById('location-picker-overlay').classList.remove('opacity-100', 'pointer-events-auto');
+    document.getElementById('location-picker-overlay').classList.add('opacity-0', 'pointer-events-none');
+    document.body.style.overflow = '';
+  }
+
+  function sendOrder(sedeName) {
+    const cart = getCart();
+    if (cart.length === 0) return;
+
+    const lines = cart.map(i => `- ${i.title} x${i.quantity}`);
+    const total = cart.reduce((s, i) => s + parsePrice(i.price) * i.quantity, 0);
+    const message = `Hola, deseo pedir:\n${lines.join('\n')}\n\nTotal: ${formatPrice(total)}\nSede: ${sedeName}`;
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+    window.open(url, '_blank');
+    localStorage.removeItem(CART_KEY);
+    closeLocationPicker();
+    setTimeout(() => { closeCart(); updateBadge(); renderCart(); }, 300);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    updateBadge();
+
+    document.getElementById('cart-close').addEventListener('click', closeCart);
+    document.getElementById('cart-overlay').addEventListener('click', closeCart);
+    document.getElementById('cart-order-btn').addEventListener('click', () => {
+      closeCart();
+      setTimeout(openLocationPicker, 250);
+    });
+
+    document.getElementById('location-picker-close').addEventListener('click', closeLocationPicker);
+    document.getElementById('location-picker-overlay').addEventListener('click', closeLocationPicker);
+    document.querySelectorAll('[data-sede]').forEach(btn => {
+      btn.addEventListener('click', () => sendOrder(btn.dataset.sede));
+    });
+
+    const cartBtn = document.getElementById('cart-toggle');
+    if (cartBtn) cartBtn.addEventListener('click', openCart);
+
+    document.querySelectorAll('[data-add-cart]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const title = btn.dataset.itemTitle;
+        const price = btn.dataset.itemPrice;
+        addToCart(title, price);
+
+        const textEl = btn.querySelector('.btn-text');
+        if (textEl) {
+          const original = textEl.textContent;
+          textEl.textContent = '¡Agregado!';
+          btn.classList.add('!bg-primary-container');
+          setTimeout(() => {
+            textEl.textContent = original;
+            btn.classList.remove('!bg-primary-container');
+          }, 1200);
+        }
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const lp = document.getElementById('location-picker');
+        if (lp && !lp.classList.contains('opacity-0')) {
+          closeLocationPicker();
+        } else {
+          const drawer = document.getElementById('cart-drawer');
+          if (drawer && !drawer.classList.contains('translate-x-full')) {
+            closeCart();
+          }
+        }
+      }
+    });
+  });
+</script>

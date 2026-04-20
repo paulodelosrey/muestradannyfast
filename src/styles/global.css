@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #FEF8F1;
+  --color-surface-container: #F3EDE6;
+  --color-surface-container-low: #F9F3EB;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-high: #EDE7E0;
+  --color-surface-container-highest: #E7E2DA;
+  --color-surface-dim: #DFD9D2;
+  --color-surface-bright: #FEF8F1;
+  --color-surface-variant: #E7E2DA;
+
+  --color-primary: #676000;
+  --color-primary-container: #F5E610;
+  --color-on-primary: #FFFFFF;
+  --color-on-primary-container: #6D6600;
+
+  --color-secondary: #6A5B56;
+  --color-secondary-dark: #4A3D38;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #F3DED7;
+
+  --color-tertiary: #7B5647;
+  --color-tertiary-container: #FFDACC;
+  --color-tertiary-peach: #F9C8B5;
+  --color-on-tertiary: #FFFFFF;
+  --color-on-tertiary-container: #815B4C;
+
+  --color-on-surface: #1D1B17;
+  --color-on-surface-variant: #4A4732;
+  --color-on-background: #1D1B17;
+
+  --color-error: #BA1A1A;
+  --color-error-container: #FFDAD6;
+  --color-on-error: #FFFFFF;
+
+  --color-outline: #7B785F;
+  --color-outline-variant: #CCC7AB;
+
+  --color-inverse-surface: #32302B;
+  --color-inverse-on-surface: #F6F0E8;
+  --color-inverse-primary: #D7CA00;
+
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Manrope", sans-serif;
+  --font-label: "Manrope", sans-serif;
+}

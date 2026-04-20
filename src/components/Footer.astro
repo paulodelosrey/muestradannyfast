@@ -1,0 +1,31 @@
+---
+const footerLinks = [
+  { label: "Política de Privacidad", href: "/privacy" },
+  { label: "Términos de Servicio", href: "/terms" },
+  { label: "Contáctanos", href: "/locations" },
+  { label: "Trabaja con Nosotros", href: "/about" },
+];
+---
+
+<footer class="w-full border-t-2 border-primary-container bg-secondary-dark dark:bg-[#12110F]">
+  <div class="flex flex-col md:flex-row justify-between items-center px-8 py-12 gap-6 max-w-7xl mx-auto">
+    <div class="flex flex-col items-center md:items-start gap-2">
+      <a href="/" class="text-xl font-black text-primary-container font-headline uppercase tracking-tight">
+        Danny Fast Food
+      </a>
+      <p class="font-body text-sm font-medium text-tertiary-peach">
+        &copy; 2024 Danny Fast Food. Todos los derechos reservados.
+      </p>
+    </div>
+    <nav aria-label="Enlaces del pie de página" class="flex flex-wrap justify-center gap-4 sm:gap-6 font-body text-sm font-medium">
+      {footerLinks.map((link) => (
+        <a
+          class="text-tertiary-peach hover:text-white transition-colors hover:opacity-80 focus:ring-2 focus:ring-primary-container py-2 px-1"
+          href={link.href}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</footer>

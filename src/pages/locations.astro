@@ -1,0 +1,123 @@
+---
+import Layout from "../layouts/Layout.astro";
+import NavBar from "../components/NavBar.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Footer from "../components/Footer.astro";
+
+interface Location {
+  name: string;
+  address: string;
+  neighborhood: string;
+  schedule: string;
+  phone: string;
+  isMain?: boolean;
+}
+
+const WHATSAPP = "573242810541";
+const locations: Location[] = [
+  {
+    name: "Sede Principal - Las Palmas",
+    address: "Carrera 6B # 36B - 31",
+    neighborhood: "Las Palmas, Barranquilla",
+    schedule: "Lunes a Domingo: 11:00 a.m. - 11:00 p.m.",
+    phone: "+57 301 234 5678",
+    isMain: true,
+  },
+  {
+    name: "Sede El Silencio",
+    address: "Calle 30 # 15-20",
+    neighborhood: "El Silencio, Barranquilla",
+    schedule: "Lunes a Domingo: 11:00 a.m. - 10:00 p.m.",
+    phone: "+57 302 345 6789",
+  },
+  {
+    name: "Sede Los Olivos",
+    address: "Carrera 21 # 45-10",
+    neighborhood: "Los Olivos, Barranquilla",
+    schedule: "Lunes a Domingo: 11:00 a.m. - 10:00 p.m.",
+    phone: "+57 303 456 7890",
+  },
+  {
+    name: "Sede Metropolitana",
+    address: "Centro Comercial Viva, Local 205",
+    neighborhood: "Vía 40, Barranquilla",
+    schedule: "Lunes a Sábado: 10:00 a.m. - 9:00 p.m. | Domingos: 11:00 a.m. - 8:00 p.m.",
+    phone: "+57 304 567 8901",
+  },
+];
+---
+
+<Layout title="Ubicaciones - Danny Fast Food" description="Encuentra la sede de Danny Fast Food más cercana en Barranquilla. Las Palmas, El Silencio, Los Olivos y Metropolitana.">
+  <NavBar />
+  <main id="main-content" class="pt-24">
+    <PageHeader title="Nuestras Sedes" subtitle="Cuatro puntos en Barranquilla para que siempre tengas a Danny cerca. Domicilio disponible en todas." />
+
+    <section class="py-16 bg-surface">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-2 gap-8">
+          {locations.map((loc) => (
+            <article class:list={[
+              "bg-surface-container-highest border-2 border-secondary-dark rounded-[2rem] p-8 flex flex-col gap-4 shadow-[6px_6px_0px_0px_#4A3D38]",
+              { "ring-2 ring-primary-container": loc.isMain },
+            ]}>
+              {loc.isMain && (
+                <span class="bg-primary-container text-on-primary-container font-headline font-bold text-xs uppercase px-3 py-1 rounded-full border-2 border-secondary-dark self-start">
+                  Sede Principal
+                </span>
+              )}
+              <h3 class="font-headline font-bold text-2xl text-secondary-dark">{loc.name}</h3>
+              <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-primary mt-1">location_on</span>
+                <div>
+                  <p class="font-body font-medium text-on-surface">{loc.address}</p>
+                  <p class="font-body text-sm text-on-surface/70">{loc.neighborhood}</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-primary mt-1">schedule</span>
+                <p class="font-body text-sm text-on-surface/80">{loc.schedule}</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 mt-auto pt-4 border-t-2 border-outline-variant/20">
+                <a
+                  href={`tel:${loc.phone.replace(/\s/g, "")}`}
+                  class="flex items-center gap-2 bg-surface-container-lowest border-2 border-secondary-dark font-headline font-bold uppercase py-3 px-6 rounded-[1rem] hover:bg-primary-container transition-colors shadow-[4px_4px_0px_0px_#4A3D38] active:translate-y-1 active:shadow-none text-sm"
+                >
+                  <span class="material-symbols-outlined">call</span>
+                  Llamar
+                </a>
+                <a
+                  href={`https://wa.me/${WHATSAPP}?text=Hola%20Danny%20Fast%20Food%2C%20quiero%20hacer%20un%20pedido`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center gap-2 bg-error text-white border-2 border-secondary-dark font-headline font-bold uppercase py-3 px-6 rounded-[1rem] hover:opacity-90 transition-opacity shadow-[4px_4px_0px_0px_#4A3D38] active:translate-y-1 active:shadow-none text-sm"
+                >
+                  <span class="material-symbols-outlined">chat</span>
+                  WhatsApp
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-primary-container py-16 border-t-2 border-secondary-dark">
+      <div class="max-w-7xl mx-auto px-6 text-center">
+        <h2 class="font-headline font-black text-3xl sm:text-4xl tracking-tighter text-secondary-dark uppercase mb-4">
+          ¿No encuentras tu zona?
+        </h2>
+        <p class="font-body text-lg text-on-primary-container/80 mb-8 max-w-xl mx-auto">
+          Llámanos y verificamos si llegamos a tu dirección. ¡Cada día estamos más cerca de ti!
+        </p>
+        <a
+          href="/menu"
+          class="inline-flex items-center gap-3 bg-error text-white font-headline font-bold uppercase tracking-tight px-10 py-5 rounded-[1rem] border-2 border-secondary-dark shadow-[8px_8px_0px_0px_#4A3D38] hover:shadow-[4px_4px_0px_0px_#4A3D38] hover:translate-y-1 transition-all text-xl"
+        >
+          Ver Menú
+          <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">restaurant_menu</span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

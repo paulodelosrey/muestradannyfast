@@ -1,0 +1,44 @@
+---
+import Layout from "../layouts/Layout.astro";
+import NavBar from "../components/NavBar.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout title="Términos de Servicio - Danny Fast Food" description="Términos y condiciones de servicio de Danny Fast Food.">
+  <NavBar />
+  <main id="main-content" class="pt-24">
+    <PageHeader title="Términos de Servicio" />
+    <section class="py-16 bg-surface">
+      <div class="max-w-3xl mx-auto px-6">
+        <div class="bg-surface-container-highest border-2 border-secondary-dark rounded-[2rem] p-10 shadow-[6px_6px_0px_0px_#4A3D38]">
+          <h2 class="font-headline font-bold text-2xl text-secondary-dark mb-4">1. Condiciones Generales</h2>
+          <p class="font-body text-on-surface/80 mb-8 leading-relaxed">
+            Al utilizar los servicios de Danny Fast Food, usted acepta estos términos y condiciones. Nos reservamos el derecho de modificarlos en cualquier momento, publicando la versión actualizada en nuestro sitio web.
+          </p>
+
+          <h2 class="font-headline font-bold text-2xl text-secondary-dark mb-4">2. Pedidos y Precios</h2>
+          <p class="font-body text-on-surface/80 mb-8 leading-relaxed">
+            Los precios publicados incluyen IVA y están en pesos colombianos (COP). Nos reservamos el derecho de cambiar precios sin previo aviso. Las promociones no son acumulables entre sí salvo que se indique lo contrario.
+          </p>
+
+          <h2 class="font-headline font-bold text-2xl text-secondary-dark mb-4">3. Domicilios</h2>
+          <p class="font-body text-on-surface/80 mb-8 leading-relaxed">
+            Los tiempos de entrega son estimados y pueden variar según la demanda y condiciones de tráfico. El área de cobertura depende de cada sede. Consulte disponibilidad en nuestra página de <a href="/locations" class="text-primary underline underline-offset-4 hover:text-error transition-colors">ubicaciones</a>.
+          </p>
+
+          <h2 class="font-headline font-bold text-2xl text-secondary-dark mb-4">4. Devoluciones y Reclamos</h2>
+          <p class="font-body text-on-surface/80 mb-8 leading-relaxed">
+            Si tiene algún inconveniente con su pedido, contáctenos inmediatamente a través de la sede donde realizó su compra. Procuraremos solucionar cualquier situación de la manera más rápida y satisfactoria posible.
+          </p>
+
+          <h2 class="font-headline font-bold text-2xl text-secondary-dark mb-4">5. Propiedad Intelectual</h2>
+          <p class="font-body text-on-surface/80 leading-relaxed">
+            Todo el contenido de este sitio web (logos, imágenes, textos, diseño) es propiedad de Danny Fast Food y está protegido por las leyes de propiedad intelectual colombianas.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

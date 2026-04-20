@@ -1,0 +1,127 @@
+---
+import Layout from "../layouts/Layout.astro";
+import NavBar from "../components/NavBar.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Footer from "../components/Footer.astro";
+import { Image } from "astro:assets";
+import salchipapaImg from "../assets/images/salchipapa.png";
+import pizzaImg from "../assets/images/pizza.png";
+import hamburguesaImg from "../assets/images/hamburguesa.png";
+import perroImg from "../assets/images/perro.png";
+
+interface Promo {
+  title: string;
+  description: string;
+  price: string;
+  originalPrice: string;
+  badge: string;
+  image: ImageMetadata;
+  imageAlt: string;
+}
+
+const promos: Promo[] = [
+  {
+    title: "Combo Monster para 2",
+    description: "Salchipapa Monster Grande + 2 Hamburguesas Dobles + 2 Bebidas Grandes. ¡Ideal para compartir!",
+    price: "$55.000",
+    originalPrice: "$72.000",
+    badge: "24% OFF",
+    image: salchipapaImg,
+    imageAlt: "Combo Monster para 2 personas con salchipapa gigante y hamburguesas",
+  },
+  {
+    title: "Noche de Pizza",
+    description: "2 Pizzas Danny Especial + 1 Bebida 2L gratis. Válido de lunes a jueves después de las 6:00 p.m.",
+    price: "$60.000",
+    originalPrice: "$80.000",
+    badge: "25% OFF",
+    image: pizzaImg,
+    imageAlt: "Promo Noche de Pizza, dos pizzas Danny Especial con bebida gratis",
+  },
+  {
+    title: "Combo Perro Express",
+    description: "2 Perros Especiales + 2 Bebidas + 1 Porción de papas a la francesa. ¡Rápido y delicioso!",
+    price: "$30.000",
+    originalPrice: "$42.000",
+    badge: "29% OFF",
+    image: perroImg,
+    imageAlt: "Combo Perro Express con dos perros especiales, bebidas y papas",
+  },
+  {
+    title: "Picada Barranquillera",
+    description: "Hamburguesa Doble + Salchipapa Clásica + 2 Bebidas. El combo que te hace sentir en la costa.",
+    price: "$35.000",
+    originalPrice: "$48.000",
+    badge: "27% OFF",
+    image: hamburguesaImg,
+    imageAlt: "Picada Barranquillera con hamburguesa doble y salchipapa clásica",
+  },
+];
+---
+
+<Layout title="Promociones - Danny Fast Food" description="Aprovecha las mejores promociones y combos de Danny Fast Food en Barranquilla. Ofertas exclusivas cada semana.">
+  <NavBar />
+  <main id="main-content" class="pt-24">
+    <PageHeader title="Promociones" subtitle="Combos explosivos a precios que te van a encantar. ¡No te pierdas ninguna oferta!" />
+
+    <section class="py-16 bg-surface">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-2 gap-8">
+          {promos.map((promo) => (
+            <article class="bg-surface-container-highest border-2 border-secondary-dark rounded-[2rem] overflow-hidden flex flex-col group hover:-translate-y-2 transition-transform duration-300 shadow-[6px_6px_0px_0px_#4A3D38]">
+              <div class="relative h-56 border-b-2 border-secondary-dark overflow-hidden">
+                <Image
+                  src={promo.image}
+                  alt={promo.imageAlt}
+                  loading="lazy"
+                  widths={[400, 640, 960]}
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+                <span class="absolute top-4 right-4 bg-error text-white font-headline font-bold text-sm uppercase px-4 py-2 rounded-full border-2 border-secondary-dark shadow-[2px_2px_0px_0px_#4A3D38]">
+                  {promo.badge}
+                </span>
+              </div>
+              <div class="p-8 flex flex-col flex-grow">
+                <h3 class="font-headline font-black text-3xl text-secondary-dark mb-3">{promo.title}</h3>
+                <p class="font-body text-on-surface/70 mb-6 flex-grow">{promo.description}</p>
+                <div class="flex flex-wrap items-end justify-between gap-4">
+                  <div class="flex items-baseline gap-3">
+                    <span class="font-headline font-black text-2xl sm:text-3xl text-error">{promo.price}</span>
+                    <span class="font-body text-sm text-on-surface/50 line-through">{promo.originalPrice}</span>
+                  </div>
+                  <a
+                    href="/locations"
+                    class="flex items-center gap-2 bg-primary-container border-2 border-secondary-dark font-headline font-bold uppercase py-3 px-6 rounded-[1rem] hover:bg-primary hover:text-white transition-colors shadow-[4px_4px_0px_0px_#4A3D38] active:translate-y-1 active:shadow-none text-sm"
+                  >
+                    <span class="material-symbols-outlined">shopping_cart</span>
+                    Pídela
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-primary-container py-16 border-t-2 border-secondary-dark">
+      <div class="max-w-7xl mx-auto px-6 text-center">
+        <h2 class="font-headline font-black text-3xl sm:text-4xl tracking-tighter text-secondary-dark uppercase mb-4">
+          Síguenos en redes
+        </h2>
+        <p class="font-body text-lg text-on-primary-container/80 mb-8 max-w-xl mx-auto">
+          Cada semana lanzamos promos exclusivas en nuestras redes sociales. ¡Síguenos y no te pierdas ninguna!
+        </p>
+        <a
+          href="/menu"
+          class="inline-flex items-center gap-3 bg-error text-white font-headline font-bold uppercase tracking-tight px-10 py-5 rounded-[1rem] border-2 border-secondary-dark shadow-[8px_8px_0px_0px_#4A3D38] hover:shadow-[4px_4px_0px_0px_#4A3D38] hover:translate-y-1 transition-all text-xl"
+        >
+          Ver Menú Completo
+          <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">restaurant_menu</span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

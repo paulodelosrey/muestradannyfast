@@ -1,0 +1,44 @@
+---
+import Layout from "../layouts/Layout.astro";
+import NavBar from "../components/NavBar.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout title="Política de Privacidad - Danny Fast Food" description="Política de privacidad y manejo de datos personales de Danny Fast Food.">
+  <NavBar />
+  <main id="main-content" class="pt-24">
+    <PageHeader title="Política de Privacidad" />
+    <section class="py-16 bg-surface">
+      <div class="max-w-3xl mx-auto px-6">
+        <div class="bg-surface-container-highest border-2 border-secondary-dark rounded-[2rem] p-10 shadow-[6px_6px_0px_0px_#4A3D38] prose-headline">
+          <h2 class="font-headline font-bold text-2xl text-secondary-dark mb-4">1. Información General</h2>
+          <p class="font-body text-on-surface/80 mb-8 leading-relaxed">
+            Danny Fast Food, con sede principal en Carrera 6B # 36B - 31, Barranquilla, Colombia, se compromete a proteger la privacidad de sus clientes. Esta política describe cómo recopilamos, usamos y protegemos su información personal.
+          </p>
+
+          <h2 class="font-headline font-bold text-2xl text-secondary-dark mb-4">2. Datos que Recopilamos</h2>
+          <p class="font-body text-on-surface/80 mb-8 leading-relaxed">
+            Podemos recopilar: nombre, número de teléfono, dirección de entrega y preferencias de pedido. Esta información se utiliza exclusivamente para procesar pedidos, mejorar nuestro servicio y enviar promociones relevantes.
+          </p>
+
+          <h2 class="font-headline font-bold text-2xl text-secondary-dark mb-4">3. Uso de la Información</h2>
+          <p class="font-body text-on-surface/80 mb-8 leading-relaxed">
+            Sus datos son utilizados para: procesar y entregar pedidos, comunicarnos sobre el estado de su orden, enviar promociones y ofertas especiales, y mejorar continuamente nuestros productos y servicios.
+          </p>
+
+          <h2 class="font-headline font-bold text-2xl text-secondary-dark mb-4">4. Protección de Datos</h2>
+          <p class="font-body text-on-surface/80 mb-8 leading-relaxed">
+            Implementamos medidas de seguridad adecuadas para proteger su información personal contra acceso no autorizado, alteración, divulgación o destrucción.
+          </p>
+
+          <h2 class="font-headline font-bold text-2xl text-secondary-dark mb-4">5. Contacto</h2>
+          <p class="font-body text-on-surface/80 leading-relaxed">
+            Para cualquier pregunta sobre esta política, puede contactarnos a través de nuestras <a href="/locations" class="text-primary underline underline-offset-4 hover:text-error transition-colors">sedes</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

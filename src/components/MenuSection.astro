@@ -1,0 +1,90 @@
+---
+import { Image } from "astro:assets";
+import salchipapaImg from "../assets/images/salchipapa.png";
+import pizzaImg from "../assets/images/pizza.png";
+import hamburguesaImg from "../assets/images/hamburguesa.png";
+import perroImg from "../assets/images/perro.png";
+
+interface MenuItem {
+  title: string;
+  price: string;
+  description: string;
+  image: ImageMetadata;
+  imageAlt: string;
+}
+
+const menuItems: MenuItem[] = [
+  {
+    title: "Salchipapa Monster",
+    price: "$25.000",
+    description: "Papa criolla y francesa, salchicha manguera, chorizo, pollo desmechado, queso costeño, lechuga y lluvia de salsas.",
+    image: salchipapaImg,
+    imageAlt: "Salchipapa Monster, papas fritas cargadas con salchicha, queso derretido y salsas",
+  },
+  {
+    title: "Pizza Danny Especial",
+    price: "$35.000",
+    description: "Masa artesanal gruesa, extra queso mozzarella, jamón, tocineta, maíz, piña calada y borde relleno de queso.",
+    image: pizzaImg,
+    imageAlt: "Pizza Danny Especial con masa gruesa, queso mozzarella, jamón y tocineta",
+  },
+  {
+    title: "Hamburguesa Doble",
+    price: "$22.000",
+    description: "Doble carne a la parrilla, queso cheddar derretido, tocineta crocante, lechuga, tomate, cebolla caramelizada y salsa Danny.",
+    image: hamburguesaImg,
+    imageAlt: "Hamburguesa Doble Danny con doble carne, queso cheddar y tocineta",
+  },
+  {
+    title: "Perro Especial",
+    price: "$15.000",
+    description: "Salchicha premium en pan artesanal, queso costeño rallado, chorizo desmenuzado, papas chip y salsas de la casa.",
+    image: perroImg,
+    imageAlt: "Perro Especial Danny con salchicha premium, queso costeño y chorizo",
+  },
+];
+---
+
+<section class="bg-surface-container-low py-24 border-t-2 border-secondary-dark border-b-2 border-secondary-dark">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex justify-between items-end mb-12">
+      <h2 class="font-headline font-black text-3xl sm:text-4xl md:text-5xl tracking-tighter text-secondary-dark uppercase">Los Clásicos</h2>
+      <a class="font-headline font-bold text-primary underline underline-offset-4 md:block hidden" href="/menu">Ver Menú Completo</a>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8">
+      {menuItems.map((item) => (
+        <article class="bg-surface-container-highest border-2 border-secondary-dark rounded-[2rem] overflow-hidden flex flex-col group hover:-translate-y-2 transition-transform duration-300 shadow-[6px_6px_0px_0px_#4A3D38]">
+          <div class="h-48 border-b-2 border-secondary-dark overflow-hidden">
+            <Image
+              src={item.image}
+              alt={item.imageAlt}
+              loading="lazy"
+              widths={[300, 480]}
+              sizes="(max-width: 768px) 50vw, 25vw"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+            />
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <div class="flex justify-between items-start mb-4 gap-2">
+              <h3 class="font-headline font-bold text-xl sm:text-2xl leading-none text-secondary-dark min-w-0">{item.title}</h3>
+              <span class="bg-tertiary-container text-on-tertiary-container font-bold px-3 py-1 rounded-full border-2 border-secondary-dark whitespace-nowrap">{item.price}</span>
+            </div>
+            <p class="font-body text-sm text-on-surface-variant mb-8 flex-grow">{item.description}</p>
+            <button
+              data-add-cart
+              data-item-title={item.title}
+              data-item-price={item.price}
+              class="w-full bg-surface-container-lowest border-2 border-secondary-dark font-headline font-bold uppercase py-3 rounded-[1rem] flex justify-center items-center gap-2 hover:bg-primary-container transition-colors shadow-[4px_4px_0px_0px_#4A3D38] active:translate-y-1 active:shadow-none"
+            >
+              <span class="material-symbols-outlined">add_shopping_cart</span>
+              <span class="btn-text">Agregar</span>
+            </button>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="mt-8 text-center md:hidden">
+      <a class="font-headline font-bold text-primary underline underline-offset-4 text-lg" href="/menu">Ver Menú Completo</a>
+    </div>
+  </div>
+</section>

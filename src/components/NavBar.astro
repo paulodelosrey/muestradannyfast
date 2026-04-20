@@ -1,0 +1,133 @@
+---
+const navLinks = [
+  { label: "Menú", href: "/menu" },
+  { label: "Ubicaciones", href: "/locations" },
+  { label: "Nosotros", href: "/about" },
+  { label: "Promos", href: "/promos" },
+];
+---
+
+<nav aria-label="Navegación principal" class="fixed top-0 w-full z-50 border-b-2 border-secondary-dark dark:border-outline-variant shadow-[4px_4px_0px_0px_rgba(74,61,56,1)] dark:shadow-[4px_4px_0px_0px_rgba(245,230,16,0.3)] bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-md transition-all duration-200">
+  <div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+    <a href="/" class="flex items-center gap-3 md:gap-4">
+      <img
+        src="/logo.jpg"
+        alt="Logo de Danny Fast Food, mascota de chef con colores amarillo y marrón oscuro"
+        class="h-10 w-10 md:h-12 md:w-12 rounded-full border-2 border-secondary-dark object-cover"
+      />
+      <span class="font-headline font-black uppercase tracking-tighter text-lg md:text-2xl text-secondary-dark dark:text-primary-container">
+        Danny <span class="hidden sm:inline">Fast Food</span>
+      </span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 font-headline font-black uppercase tracking-tight">
+      {navLinks.map((link) => (
+        <a
+          class="text-secondary-dark dark:text-surface hover:text-primary transition-all duration-200 active:translate-y-1 py-2"
+          href={link.href}
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+    <div class="flex items-center gap-2 sm:gap-3">
+      <button
+        id="cart-toggle"
+        class="relative flex items-center justify-center w-11 h-11 rounded-[1rem] border-2 border-secondary-dark bg-surface-container-lowest shadow-[4px_4px_0px_0px_#6A5B56] active:translate-y-1 active:shadow-none transition-all"
+        aria-label="Abrir carrito de pedidos"
+      >
+        <span class="material-symbols-outlined text-secondary-dark">shopping_cart</span>
+        <span data-cart-count class="absolute -top-2 -right-2 min-w-[20px] h-5 bg-error text-white text-xs font-bold rounded-full items-center justify-center px-1 hidden" style="display:none;">0</span>
+      </button>
+      <a
+        href="/menu"
+        class="bg-primary-container text-on-primary-container font-headline font-bold uppercase tracking-tight px-4 py-2.5 md:px-6 md:py-3 rounded-[1rem] border-2 border-secondary-dark shadow-[4px_4px_0px_0px_#6A5B56] hover:shadow-none hover:translate-y-1 transition-all text-xs sm:text-sm md:text-base"
+      >
+        Ordenar
+      </a>
+      <button
+        id="mobile-menu-toggle"
+        class="md:hidden flex items-center justify-center w-11 h-11 rounded-[1rem] border-2 border-secondary-dark bg-surface-container-lowest shadow-[4px_4px_0px_0px_#6A5B56] active:translate-y-1 active:shadow-none transition-all"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span class="material-symbols-outlined text-secondary-dark" id="menu-icon">menu</span>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="md:hidden fixed inset-0 top-0 bg-surface/95 backdrop-blur-md z-40 flex flex-col items-center justify-center gap-8 opacity-0 pointer-events-none transition-opacity duration-300"
+    aria-hidden="true"
+    role="dialog"
+    aria-label="Menú de navegación móvil"
+  >
+    <button
+      id="mobile-menu-close"
+      class="absolute top-5 right-6 flex items-center justify-center w-11 h-11 rounded-[1rem] border-2 border-secondary-dark bg-surface-container-lowest shadow-[4px_4px_0px_0px_#6A5B56] active:translate-y-1 active:shadow-none transition-all"
+      aria-label="Cerrar menú de navegación"
+    >
+      <span class="material-symbols-outlined text-secondary-dark">close</span>
+    </button>
+    <a href="/" class="font-headline font-black text-3xl text-secondary-dark uppercase tracking-tighter">
+      Danny Fast Food
+    </a>
+    <div class="flex flex-col items-center gap-6">
+      {navLinks.map((link) => (
+        <a
+          class="font-headline font-black text-2xl uppercase tracking-tight text-secondary-dark hover:text-primary transition-colors py-2"
+          href={link.href}
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+    <a
+      href="/menu"
+      class="bg-primary-container text-on-primary-container font-headline font-bold uppercase tracking-tight px-8 py-4 rounded-[1rem] border-2 border-secondary-dark shadow-[6px_6px_0px_0px_#4A3D38] hover:shadow-none hover:translate-y-1 transition-all text-lg mt-4"
+    >
+      ¡Ordena ya!
+    </a>
+  </div>
+</nav>
+
+<script>
+  const toggle = document.getElementById("mobile-menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  const close = document.getElementById("mobile-menu-close");
+  const menuIcon = document.getElementById("menu-icon");
+
+  function openMenu() {
+    menu!.classList.remove("opacity-0", "pointer-events-none");
+    menu!.classList.add("opacity-100", "pointer-events-auto");
+    menu!.setAttribute("aria-hidden", "false");
+    toggle!.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeMenu() {
+    menu!.classList.remove("opacity-100", "pointer-events-auto");
+    menu!.classList.add("opacity-0", "pointer-events-none");
+    menu!.setAttribute("aria-hidden", "true");
+    toggle!.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+  }
+
+  toggle!.addEventListener("click", openMenu);
+  close!.addEventListener("click", closeMenu);
+
+  menu!.addEventListener("click", (e) => {
+    if (e.target === menu) closeMenu();
+  });
+
+  menu!.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !menu!.classList.contains("opacity-0")) {
+      closeMenu();
+    }
+  });
+</script>

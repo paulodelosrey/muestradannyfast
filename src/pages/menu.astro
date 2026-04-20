@@ -1,0 +1,163 @@
+---
+import Layout from "../layouts/Layout.astro";
+import NavBar from "../components/NavBar.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Footer from "../components/Footer.astro";
+import { Image } from "astro:assets";
+import salchipapaImg from "../assets/images/salchipapa.png";
+import pizzaImg from "../assets/images/pizza.png";
+import hamburguesaImg from "../assets/images/hamburguesa.png";
+import perroImg from "../assets/images/perro.png";
+
+interface MenuCategory {
+  category: string;
+  items: { title: string; price: string; description: string; image: ImageMetadata; imageAlt: string; }[];
+}
+
+const categories: MenuCategory[] = [
+  {
+    category: "Salchipapas",
+    items: [
+      {
+        title: "Salchipapa Monster",
+        price: "$25.000",
+        description: "Papa criolla y francesa, salchicha manguera, chorizo, pollo desmechado, queso costeño, lechuga y lluvia de salsas.",
+        image: salchipapaImg,
+        imageAlt: "Salchipapa Monster cargada con papas, salchicha, queso y salsas",
+      },
+      {
+        title: "Salchipapa Clásica",
+        price: "$18.000",
+        description: "Papa francesa, salchicha manguera, queso rallado y salsas de la casa.",
+        image: salchipapaImg,
+        imageAlt: "Salchipapa Clásica con papas fritas y salchicha",
+      },
+    ],
+  },
+  {
+    category: "Pizzas",
+    items: [
+      {
+        title: "Pizza Danny Especial",
+        price: "$35.000",
+        description: "Masa artesanal gruesa, extra queso mozzarella, jamón, tocineta, maíz, piña calada y borde relleno de queso.",
+        image: pizzaImg,
+        imageAlt: "Pizza Danny Especial con masa gruesa y borde relleno de queso",
+      },
+      {
+        title: "Pizza Pepperoni",
+        price: "$28.000",
+        description: "Masa artesanal, salsa de tomate casera, mozzarella fundida y pepperoni crocante.",
+        image: pizzaImg,
+        imageAlt: "Pizza de pepperoni con queso mozzarella fundido",
+      },
+    ],
+  },
+  {
+    category: "Hamburguesas",
+    items: [
+      {
+        title: "Hamburguesa Doble",
+        price: "$22.000",
+        description: "Doble carne a la parrilla, queso cheddar derretido, tocineta crocante, lechuga, tomate, cebolla caramelizada y salsa Danny.",
+        image: hamburguesaImg,
+        imageAlt: "Hamburguesa Doble con queso cheddar y tocineta",
+      },
+      {
+        title: "Hamburguesa Clásica",
+        price: "$16.000",
+        description: "Carne a la parrilla, queso americano, lechuga, tomate, cebolla y salsa especial.",
+        image: hamburguesaImg,
+        imageAlt: "Hamburguesa Clásica con todos los ingredientes",
+      },
+    ],
+  },
+  {
+    category: "Perros",
+    items: [
+      {
+        title: "Perro Especial",
+        price: "$15.000",
+        description: "Salchicha premium en pan artesanal, queso costeño rallado, chorizo desmenuzado, papas chip y salsas de la casa.",
+        image: perroImg,
+        imageAlt: "Perro Especial con salchicha premium y queso costeño",
+      },
+      {
+        title: "Perro Sencillo",
+        price: "$10.000",
+        description: "Salchicha en pan suave, cebolla, repollo, salsa de tomate y mostaza.",
+        image: perroImg,
+        imageAlt: "Perro Sencillo con salchicha y salsas clásicas",
+      },
+    ],
+  },
+];
+---
+
+<Layout title="Menú Completo - Danny Fast Food" description="Descubre nuestro menú completo: salchipapas, pizzas, hamburguesas, perros y más. Sabor barranquillero auténtico.">
+  <NavBar />
+  <main id="main-content" class="pt-24">
+    <PageHeader title="Menú Completo" subtitle="De la calle barranquillera para ti. Ingredientes frescos, porciones generosas y el sabor que nos identifica." />
+
+    {categories.map((cat) => (
+      <section class="py-16 bg-surface">
+        <div class="max-w-7xl mx-auto px-6">
+          <h2 class="font-headline font-black text-3xl sm:text-4xl tracking-tighter text-secondary-dark uppercase mb-10 border-b-2 border-secondary-dark pb-4">
+            {cat.category}
+          </h2>
+          <div class="grid md:grid-cols-2 gap-8">
+            {cat.items.map((item) => (
+              <article class="bg-surface-container-highest border-2 border-secondary-dark rounded-[2rem] overflow-hidden flex flex-col sm:flex-row group hover:-translate-y-1 transition-transform duration-300 shadow-[6px_6px_0px_0px_#4A3D38]">
+                <div class="sm:w-64 h-48 sm:h-auto border-b-2 sm:border-b-0 sm:border-r-2 border-secondary-dark overflow-hidden flex-shrink-0">
+                  <Image
+                    src={item.image}
+                    alt={item.imageAlt}
+                    loading="lazy"
+                    widths={[300, 480, 640]}
+                    sizes="(max-width: 640px) 100vw, 256px"
+                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  />
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                  <div class="flex justify-between items-start mb-4 gap-2">
+                    <h3 class="font-headline font-bold text-xl sm:text-2xl leading-none text-secondary-dark min-w-0">{item.title}</h3>
+                    <span class="bg-tertiary-container text-on-tertiary-container font-bold px-3 py-1 rounded-full border-2 border-secondary-dark whitespace-nowrap">{item.price}</span>
+                  </div>
+                  <p class="font-body text-sm text-on-surface-variant flex-grow">{item.description}</p>
+                  <button
+                    data-add-cart
+                    data-item-title={item.title}
+                    data-item-price={item.price}
+                    class="w-full mt-4 bg-surface-container-lowest border-2 border-secondary-dark font-headline font-bold uppercase py-3 rounded-[1rem] flex justify-center items-center gap-2 hover:bg-primary-container transition-colors shadow-[4px_4px_0px_0px_#4A3D38] active:translate-y-1 active:shadow-none text-sm"
+                  >
+                    <span class="material-symbols-outlined">add_shopping_cart</span>
+                    <span class="btn-text">Agregar</span>
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))}
+
+    <section class="bg-primary-container py-16 border-t-2 border-secondary-dark">
+      <div class="max-w-7xl mx-auto px-6 text-center">
+        <h2 class="font-headline font-black text-3xl sm:text-4xl tracking-tighter text-secondary-dark uppercase mb-4">
+          ¿Listo para ordenar?
+        </h2>
+        <p class="font-body text-lg text-on-primary-container/80 mb-8 max-w-xl mx-auto">
+          Llámanos o escríbenos por WhatsApp y te lo preparamos fresco y rápido.
+        </p>
+        <a
+          href="/locations"
+          class="inline-flex items-center gap-3 bg-error text-white font-headline font-bold uppercase tracking-tight px-10 py-5 rounded-[1rem] border-2 border-secondary-dark shadow-[8px_8px_0px_0px_#4A3D38] hover:shadow-[4px_4px_0px_0px_#4A3D38] hover:translate-y-1 transition-all text-xl"
+        >
+          Ver Sedes y Contacto
+          <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">location_on</span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

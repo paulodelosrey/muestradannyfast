@@ -1,0 +1,107 @@
+---
+import Layout from "../layouts/Layout.astro";
+import NavBar from "../components/NavBar.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Footer from "../components/Footer.astro";
+import { Image } from "astro:assets";
+import hamburguesaImg from "../assets/images/hamburguesa.png";
+---
+
+<Layout title="Nosotros - Danny Fast Food" description="Conoce la historia de Danny Fast Food, la cadena de comida rápida barranquillera con sabor auténtico costeño.">
+  <NavBar />
+  <main id="main-content" class="pt-24">
+    <PageHeader title="Nosotros" subtitle="De Barranquilla para el mundo. Sabor auténtico, porciones generosas y la energía de la costa." />
+
+    <section class="py-16 bg-surface">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+          <div class="flex flex-col gap-6">
+            <h2 class="font-headline font-black text-3xl sm:text-4xl tracking-tighter text-secondary-dark uppercase">
+              Nuestra Historia
+            </h2>
+            <p class="font-body text-lg text-on-surface/80 leading-relaxed">
+              Danny Fast Food nació en el corazón de Barranquilla con una misión clara: llevar el auténtico sabor de la comida rápida costeña a cada rincón de la ciudad. Desde nuestra primera sede en Las Palmas, hemos crecido gracias a la fidelidad de nuestros clientes y a nuestra promesa de calidad.
+            </p>
+            <p class="font-body text-lg text-on-surface/80 leading-relaxed">
+              Cada plato que sale de nuestra cocina lleva ingredientes frescos, porciones generosas y ese toque especial que solo en Danny's encuentras. Somos más que un restaurante: somos parte de la cultura barranquillera.
+            </p>
+            <div class="flex flex-wrap gap-6 mt-4">
+              <div class="text-center">
+                <span class="font-headline font-black text-4xl text-primary">4+</span>
+                <p class="font-body text-sm text-on-surface/70 mt-1">Sedes en Barranquilla</p>
+              </div>
+              <div class="text-center">
+                <span class="font-headline font-black text-4xl text-primary">100%</span>
+                <p class="font-body text-sm text-on-surface/70 mt-1">Sabor Costeño</p>
+              </div>
+              <div class="text-center">
+                <span class="font-headline font-black text-4xl text-primary">5k+</span>
+                <p class="font-body text-sm text-on-surface/70 mt-1">Clientes Felices</p>
+              </div>
+            </div>
+          </div>
+          <div class="relative group">
+            <div class="absolute inset-0 bg-primary-container rounded-[3rem] transform rotate-3 scale-105 border-4 border-secondary-dark shadow-[12px_12px_0px_0px_#4A3D38]"></div>
+            <Image
+              src={hamburguesaImg}
+              alt="Hamburguesa Doble de Danny Fast Food, símbolo de nuestra calidad artesanal"
+              loading="eager"
+              fetchpriority="high"
+              widths={[400, 640, 960]}
+              sizes="(max-width: 768px) 100vw, 50vw"
+              class="relative z-10 rounded-[3rem] border-4 border-secondary-dark object-cover w-full h-64 sm:h-80 md:h-[450px]"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 bg-surface-container border-t-2 border-secondary-dark">
+      <div class="max-w-7xl mx-auto px-6">
+        <h2 class="font-headline font-black text-3xl sm:text-4xl tracking-tighter text-secondary-dark uppercase mb-12 text-center">
+          Lo Que Nos Define
+        </h2>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-surface-container-highest border-2 border-secondary-dark rounded-[2rem] p-8 text-center shadow-[6px_6px_0px_0px_#4A3D38]">
+            <span class="material-symbols-outlined text-primary text-5xl mb-4" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+            <h3 class="font-headline font-bold text-xl text-secondary-dark mb-3">Sabor Auténtico</h3>
+            <p class="font-body text-sm text-on-surface/70">Recetas que honran la tradición barranquillera con un toque único que nos distingue.</p>
+          </div>
+          <div class="bg-surface-container-highest border-2 border-secondary-dark rounded-[2rem] p-8 text-center shadow-[6px_6px_0px_0px_#4A3D38]">
+            <span class="material-symbols-outlined text-primary text-5xl mb-4" style="font-variation-settings: 'FILL' 1;">eco</span>
+            <h3 class="font-headline font-bold text-xl text-secondary-dark mb-3">Ingredientes Frescos</h3>
+            <p class="font-body text-sm text-on-surface/70">Seleccionamos los mejores ingredientes cada día para garantizar calidad en cada bocado.</p>
+          </div>
+          <div class="bg-surface-container-highest border-2 border-secondary-dark rounded-[2rem] p-8 text-center shadow-[6px_6px_0px_0px_#4A3D38]">
+            <span class="material-symbols-outlined text-primary text-5xl mb-4" style="font-variation-settings: 'FILL' 1;">volunteer_activism</span>
+            <h3 class="font-headline font-bold text-xl text-secondary-dark mb-3">Porciones Generosas</h3>
+            <p class="font-body text-sm text-on-surface/70">En Danny's no te quedas con hambre. Platos enormes a precios justos para todos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 bg-surface border-t-2 border-secondary-dark">
+      <div class="max-w-7xl mx-auto px-6">
+        <h2 class="font-headline font-black text-3xl sm:text-4xl tracking-tighter text-secondary-dark uppercase mb-12 text-center">
+          ¿Quieres ser parte del equipo?
+        </h2>
+        <div class="max-w-2xl mx-auto bg-primary-container border-2 border-secondary-dark rounded-[2rem] p-10 text-center shadow-[8px_8px_0px_0px_#4A3D38]">
+          <span class="material-symbols-outlined text-secondary-dark text-5xl mb-4" style="font-variation-settings: 'FILL' 1;">work</span>
+          <h3 class="font-headline font-bold text-2xl text-secondary-dark mb-4">Trabaja con Nosotros</h3>
+          <p class="font-body text-on-surface/80 mb-6">
+            Estamos siempre buscando personas con energía, pasión por el servicio y ganas de crecer. Si quieres ser parte de la familia Danny Fast Food, contáctanos.
+          </p>
+          <a
+            href="/locations"
+            class="inline-flex items-center gap-2 bg-error text-white font-headline font-bold uppercase py-3 px-8 rounded-[1rem] border-2 border-secondary-dark shadow-[4px_4px_0px_0px_#4A3D38] hover:shadow-none hover:translate-y-1 transition-all"
+          >
+            <span class="material-symbols-outlined">send</span>
+            Contáctanos
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
